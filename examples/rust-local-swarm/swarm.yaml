@@ -1,0 +1,23 @@
+config:
+  name: local-rust-swarm-example
+  max_concurrency: 2
+  timeout_ms: 5000
+  max_node_visits: 1
+graph:
+  start: planner
+  nodes:
+    - node_id: planner
+      agent_id: planner-agent
+      role: planner
+    - node_id: implementer
+      agent_id: implementer-agent
+      role: implementer
+    - node_id: critic
+      agent_id: critic-agent
+      role: critic
+  edges:
+    - from: planner
+      to: implementer
+    - from: implementer
+      to: critic
+      condition: node_outputs.planner.needs_review == true

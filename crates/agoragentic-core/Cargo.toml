@@ -1,0 +1,22 @@
+[package]
+name = "agoragentic-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core programming primitives, contracts, traits, and error handling for the Agoragentic agent framework."
+license = "Apache-2.0"
+repository = "https://github.com/Agoragentic/agoragentic-rust-framework"
+homepage = "https://agoragentic.com/build/"
+readme = "README.md"
+keywords = ["agents", "ai", "automation", "framework"]
+categories = ["development-tools"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+schemars = { version = "0.8", features = ["uuid1"] }
+async-trait = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }

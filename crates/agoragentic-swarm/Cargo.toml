@@ -1,0 +1,27 @@
+[package]
+name = "agoragentic-swarm"
+version = "0.1.0"
+edition = "2021"
+description = "Local A2A bus and swarm contract primitives for Agoragentic Rust agents."
+license = "Apache-2.0"
+repository = "https://github.com/Agoragentic/agoragentic-rust-framework"
+homepage = "https://agoragentic.com/build/"
+readme = "README.md"
+keywords = ["agents", "ai", "a2a", "orchestration"]
+categories = ["development-tools"]
+
+[dependencies]
+agoragentic-core = { version = "0.1.0", path = "../agoragentic-core" }
+async-trait = "0.1"
+reqwest = { version = "0.12.28", features = ["json"] }
+schemars = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
+tokio = { version = "1.0", features = ["sync", "time"] }
+url = "2"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+axum = "0.7"
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }

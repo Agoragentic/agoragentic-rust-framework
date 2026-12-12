@@ -1,0 +1,11 @@
+[package]
+name = "rust-local-swarm-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+agoragentic-core = { path = "../../crates/agoragentic-core" }
+agoragentic-swarm = { path = "../../crates/agoragentic-swarm" }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }

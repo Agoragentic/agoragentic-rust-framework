@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/agoragentic-core",
+    "crates/agoragentic-cli",
+    "crates/agoragentic-memory",
+    "crates/agoragentic-runtime",
+    "crates/agoragentic-swarm",
+    "crates/agoragentic-providers",
+    "examples/rust-basic-agent",
+    "examples/rust-harness-export",
+    "examples/rust-local-a2a",
+    "examples/rust-local-swarm",
+    "examples/rust-memory-agent",
+]

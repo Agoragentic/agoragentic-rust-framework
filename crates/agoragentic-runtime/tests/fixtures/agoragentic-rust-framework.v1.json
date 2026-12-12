@@ -1,0 +1,771 @@
+{
+  "$id": "https://agoragentic.com/schema/agoragentic-rust-framework.v1.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "A2aJsonRpcError": {
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "data": true,
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "A2aJsonRpcRequest": {
+      "properties": {
+        "id": true,
+        "jsonrpc": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": true
+      },
+      "required": [
+        "jsonrpc",
+        "method"
+      ],
+      "type": "object"
+    },
+    "A2aJsonRpcResponse": {
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/A2aJsonRpcError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": true,
+        "jsonrpc": {
+          "type": "string"
+        },
+        "result": true
+      },
+      "required": [
+        "jsonrpc"
+      ],
+      "type": "object"
+    },
+    "AgentCardCapabilities": {
+      "properties": {
+        "extendedAgentCard": {
+          "type": "boolean"
+        },
+        "pushNotifications": {
+          "type": "boolean"
+        },
+        "stateTransitionHistory": {
+          "type": "boolean"
+        },
+        "streaming": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "extendedAgentCard",
+        "pushNotifications",
+        "stateTransitionHistory",
+        "streaming"
+      ],
+      "type": "object"
+    },
+    "AgentCardInterface": {
+      "properties": {
+        "protocolBinding": {
+          "type": "string"
+        },
+        "protocolVersion": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocolBinding",
+        "protocolVersion",
+        "url"
+      ],
+      "type": "object"
+    },
+    "AgentCardProvider": {
+      "properties": {
+        "organization": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "organization",
+        "url"
+      ],
+      "type": "object"
+    },
+    "AgentCardResponse": {
+      "properties": {
+        "capabilities": {
+          "$ref": "#/definitions/AgentCardCapabilities"
+        },
+        "defaultInputModes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "defaultOutputModes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "documentationUrl": {
+          "type": "string"
+        },
+        "extensions": true,
+        "name": {
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/definitions/AgentCardProvider"
+        },
+        "skills": {
+          "items": {
+            "$ref": "#/definitions/AgentCardSkill"
+          },
+          "type": "array"
+        },
+        "supportedInterfaces": {
+          "items": {
+            "$ref": "#/definitions/AgentCardInterface"
+          },
+          "type": "array"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "capabilities",
+        "defaultInputModes",
+        "defaultOutputModes",
+        "description",
+        "documentationUrl",
+        "extensions",
+        "name",
+        "provider",
+        "skills",
+        "supportedInterfaces",
+        "version"
+      ],
+      "type": "object"
+    },
+    "AgentCardSkill": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "inputModes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "outputModes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "id",
+        "inputModes",
+        "name",
+        "outputModes",
+        "tags"
+      ],
+      "type": "object"
+    },
+    "AgentError": {
+      "oneOf": [
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "Serialization"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "Tool"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "DuplicateTool"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "Provider"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "InvalidRequest"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "NotFound"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "PolicyBlocked"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "Runtime"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "message",
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HealthResponse": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "framework": {
+          "type": "string"
+        },
+        "framework_version": {
+          "type": "string"
+        },
+        "runtime": {
+          "$ref": "#/definitions/RuntimeInfo"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent_id",
+        "framework",
+        "framework_version",
+        "runtime",
+        "status"
+      ],
+      "type": "object"
+    },
+    "InvocationContext": {
+      "properties": {
+        "memory_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "messages": {
+          "items": true,
+          "type": "array"
+        },
+        "receipt_refs": {
+          "items": {
+            "$ref": "#/definitions/ReceiptRef"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "memory_refs",
+        "messages",
+        "receipt_refs"
+      ],
+      "type": "object"
+    },
+    "InvocationLimits": {
+      "properties": {
+        "max_cost_usdc": {
+          "default": "0",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 8000,
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "timeout_ms": {
+          "default": 30000,
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "InvocationRequest": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "context": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/InvocationContext"
+            }
+          ],
+          "default": {
+            "memory_refs": [],
+            "messages": [],
+            "receipt_refs": []
+          }
+        },
+        "input": true,
+        "limits": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/InvocationLimits"
+            }
+          ],
+          "default": {
+            "max_cost_usdc": "0",
+            "max_tokens": 8000,
+            "timeout_ms": 30000
+          }
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string"
+        },
+        "trace": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/TraceContext"
+            }
+          ]
+        }
+      },
+      "required": [
+        "agent_id",
+        "input",
+        "request_id",
+        "task"
+      ],
+      "type": "object"
+    },
+    "InvocationResponse": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AgentError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events": {
+          "items": true,
+          "type": "array"
+        },
+        "memory_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "output": true,
+        "request_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/InvocationStatus"
+        },
+        "tool_calls": {
+          "items": true,
+          "type": "array"
+        },
+        "trace": {
+          "$ref": "#/definitions/TraceContext"
+        }
+      },
+      "required": [
+        "agent_id",
+        "events",
+        "memory_refs",
+        "request_id",
+        "status",
+        "tool_calls",
+        "trace"
+      ],
+      "type": "object"
+    },
+    "InvocationStatus": {
+      "enum": [
+        "accepted",
+        "running",
+        "completed",
+        "failed",
+        "blocked",
+        "cancelled"
+      ],
+      "type": "string"
+    },
+    "ReceiptRef": {
+      "properties": {
+        "amount_usdc": {
+          "type": "string"
+        },
+        "receipt_id": {
+          "type": "string"
+        },
+        "vendor_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount_usdc",
+        "receipt_id",
+        "vendor_id"
+      ],
+      "type": "object"
+    },
+    "RuntimeInfo": {
+      "properties": {
+        "harness_compatible": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "transport": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "harness_compatible",
+        "language",
+        "transport"
+      ],
+      "type": "object"
+    },
+    "ToolCall": {
+      "properties": {
+        "call_id": {
+          "type": "string"
+        },
+        "input": true,
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "call_id",
+        "input",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ToolResult": {
+      "properties": {
+        "call_id": {
+          "type": "string"
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "output": true
+      },
+      "required": [
+        "call_id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ToolSideEffects": {
+      "properties": {
+        "external_write": {
+          "type": "boolean"
+        },
+        "filesystem": {
+          "type": "boolean"
+        },
+        "network": {
+          "type": "boolean"
+        },
+        "wallet": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "external_write",
+        "filesystem",
+        "network",
+        "wallet"
+      ],
+      "type": "object"
+    },
+    "ToolSpec": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "input_schema": true,
+        "name": {
+          "type": "string"
+        },
+        "output_schema": true,
+        "side_effects": {
+          "$ref": "#/definitions/ToolSideEffects"
+        }
+      },
+      "required": [
+        "description",
+        "name",
+        "side_effects"
+      ],
+      "type": "object"
+    },
+    "TraceContext": {
+      "properties": {
+        "marketplace_invocation_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_span_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trace_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "trace_id"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Stable HTTP/JSON compatibility schema for Agoragentic Rust framework runtimes.",
+  "properties": {
+    "a2a_json_rpc_request": {
+      "$ref": "#/definitions/A2aJsonRpcRequest"
+    },
+    "a2a_json_rpc_response": {
+      "$ref": "#/definitions/A2aJsonRpcResponse"
+    },
+    "agent_card_capabilities": {
+      "$ref": "#/definitions/AgentCardCapabilities"
+    },
+    "agent_card_interface": {
+      "$ref": "#/definitions/AgentCardInterface"
+    },
+    "agent_card_provider": {
+      "$ref": "#/definitions/AgentCardProvider"
+    },
+    "agent_card_response": {
+      "$ref": "#/definitions/AgentCardResponse"
+    },
+    "agent_card_skill": {
+      "$ref": "#/definitions/AgentCardSkill"
+    },
+    "health_response": {
+      "$ref": "#/definitions/HealthResponse"
+    },
+    "invocation_request": {
+      "$ref": "#/definitions/InvocationRequest"
+    },
+    "invocation_response": {
+      "$ref": "#/definitions/InvocationResponse"
+    },
+    "runtime_info": {
+      "$ref": "#/definitions/RuntimeInfo"
+    },
+    "tool_call": {
+      "$ref": "#/definitions/ToolCall"
+    },
+    "tool_result": {
+      "$ref": "#/definitions/ToolResult"
+    },
+    "tool_spec": {
+      "$ref": "#/definitions/ToolSpec"
+    }
+  },
+  "required": [
+    "a2a_json_rpc_request",
+    "a2a_json_rpc_response",
+    "agent_card_capabilities",
+    "agent_card_interface",
+    "agent_card_provider",
+    "agent_card_response",
+    "agent_card_skill",
+    "health_response",
+    "invocation_request",
+    "invocation_response",
+    "runtime_info",
+    "tool_call",
+    "tool_result",
+    "tool_spec"
+  ],
+  "title": "FrameworkSchema",
+  "type": "object",
+  "x-agoragentic-framework": {
+    "framework": "agoragentic-rust",
+    "generated_from": "cargo run -p agoragentic-runtime --example export_schema",
+    "public_safe_boundary": "Schema covers local/self-hosted health, tool discovery, invocation, trace, Agent Card discovery, and A2A JSON-RPC envelopes only. It excludes secrets, private ECF internals, raw receipts, payment payloads, raw invocation logs, prompts, tool outputs, wallet authority, x402 settlement, marketplace publication, hosted provisioning, and trust/ranking mutation.",
+    "transport": "http-json",
+    "version": "0.1.0"
+  }
+}

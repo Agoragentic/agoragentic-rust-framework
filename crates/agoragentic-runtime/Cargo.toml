@@ -1,0 +1,26 @@
+[package]
+name = "agoragentic-runtime"
+version = "0.1.0"
+edition = "2021"
+description = "HTTP server runtime for Agoragentic Rust agents, providing health, tools, invocation, and A2A interfaces."
+license = "Apache-2.0"
+repository = "https://github.com/Agoragentic/agoragentic-rust-framework"
+homepage = "https://agoragentic.com/build/"
+readme = "README.md"
+keywords = ["agents", "ai", "http", "runtime", "a2a"]
+categories = ["web-programming::http-server", "development-tools"]
+
+[dependencies]
+agoragentic-core = { version = "0.1.0", path = "../agoragentic-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+axum = "0.7"
+tokio = { version = "1.0", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = "0.1"
+schemars = { version = "0.8", features = ["uuid1"] }
+async-trait = "0.1"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+reqwest = { version = "0.12.28", features = ["json"] }

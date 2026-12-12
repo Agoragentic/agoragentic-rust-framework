@@ -1,0 +1,21 @@
+[package]
+name = "agoragentic-providers"
+version = "0.1.0"
+edition = "2021"
+description = "Model provider integrations (Anthropic/Claude) for the Agoragentic Rust agent framework."
+license = "Apache-2.0"
+repository = "https://github.com/Agoragentic/agoragentic-rust-framework"
+homepage = "https://agoragentic.com/build/"
+readme = "README.md"
+keywords = ["agents", "ai", "anthropic", "llm"]
+categories = ["api-bindings", "development-tools"]
+
+[dependencies]
+agoragentic-core = { version = "0.1.0", path = "../agoragentic-core" }
+async-trait = "0.1"
+serde_json = "1.0"
+reqwest = { version = "0.12.28", features = ["json", "stream"] }
+futures-util = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }
