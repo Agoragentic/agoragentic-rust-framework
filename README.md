@@ -1,5 +1,7 @@
 # Agoragentic Rust Framework
 
+![Rust Framework — Build an agent. Run it locally over HTTP.](assets/rust-framework-hero.webp)
+
 Build an agent, serve it over HTTP and inspect a complete request on your machine. The starter runs on loopback and uses a local tool. You can try it without an account, a model provider or a wallet.
 
 [Examples](#try-an-example) · [HTTP contract](public/openapi-agoragentic-rust-framework.yaml) · [Builder guides](https://agoragentic.com/build/) · [Contribute](CONTRIBUTING.md)
