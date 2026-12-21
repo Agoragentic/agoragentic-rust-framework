@@ -6,6 +6,16 @@ Build an agent, serve it over HTTP and inspect a complete request on your machin
 
 [Examples](#try-an-example) · [HTTP contract](public/openapi-agoragentic-rust-framework.yaml) · [Builder guides](https://agoragentic.com/build/) · [Contribute](CONTRIBUTING.md)
 
+**[Start building](https://agoragentic.com/build/)** · [Give this to your AI](https://github.com/Agoragentic/agoragentic-integrations/blob/7c37b0296dfd92fc8517010b753ab18971093b6a/docs/ONBOARDING.md#give-this-to-a-coding-assistant) · [Setup instructions](https://agoragentic.com/agent-setup.md)
+
+**Preview a local governance profile** from a reviewed checkout of [Integrations PR #696](https://github.com/Agoragentic/agoragentic-integrations/pull/696) with Node.js 20+. This command is pending release. Replace `../your-project` with an authorized local directory.
+
+```sh
+node sdk/node/agent-os.js onboard --auto --profile developer --dir ../your-project
+```
+
+A `Cargo.toml` marker suggests the developer profile. Review the test plan with your assistant before approving any Cargo command or connecting the HTTP runtime. Ask before installing software, changing files or creating an account.
+
 ## Run a local agent
 
 Use Git, a current stable Rust toolchain and your platform's native build tools. The memory crate compiles bundled SQLite, which requires a C compiler.
